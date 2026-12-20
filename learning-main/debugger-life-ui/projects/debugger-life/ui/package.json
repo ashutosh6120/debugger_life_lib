@@ -5,7 +5,7 @@
   "keywords": ["angular", "components", "ui", "design-system", "storybook"],
   "author": "Ashutosh",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/ashutosh6120/debugger_life_lib"}
+  "repository": { "type": "git", "url": "https://github.com/ashutosh6120/debugger_life_lib"},
   "peerDependencies": {
     "@angular/common": "^21.2.0",
     "@angular/core": "^21.2.0",
