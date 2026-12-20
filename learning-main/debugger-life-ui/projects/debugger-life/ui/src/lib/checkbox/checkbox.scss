@@ -1,0 +1,83 @@
+// `:host` = the <dl-checkbox> element.
+
+:host {
+  display: inline-flex;
+  font-family: var(--dl-font-family);
+  font-size: var(--dl-font-size-sm);
+  color: var(--dl-color-text);
+}
+
+.dl-checkbox__wrapper {
+  position: relative; // so the invisible native input can be placed over the box
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dl-space-2);
+  cursor: pointer;
+}
+
+// The REAL checkbox: invisible but still clickable/focusable.
+// We do NOT use `display: none` - that would remove it for keyboard and screen readers too.
+.dl-checkbox__native {
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  opacity: 0; // invisible
+  cursor: inherit;
+}
+
+// The box we draw
+.dl-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.125rem; // 18px
+  height: 1.125rem;
+  font-size: 0.875rem; // size of the ✓ icon inside
+  color: var(--dl-color-on-primary); // ✓ color
+  background: var(--dl-color-surface);
+  border: 1.5px solid var(--dl-color-border-strong);
+  border-radius: var(--dl-radius-sm);
+  transition:
+    background-color var(--dl-duration-fast) var(--dl-easing),
+    border-color var(--dl-duration-fast) var(--dl-easing);
+}
+
+// ---------------------------------------------------------------------------
+// States. `+` = "the element RIGHT AFTER". Since the native input comes right
+// before the box, `.native:checked + .box` means "the box, when the real
+// checkbox is checked".
+// ---------------------------------------------------------------------------
+
+// Hover
+.dl-checkbox__wrapper:hover .dl-checkbox__native:not(:disabled) + .dl-checkbox__box {
+  border-color: var(--dl-color-primary);
+}
+
+// Checked: filled blue box
+.dl-checkbox__native:checked + .dl-checkbox__box {
+  background: var(--dl-color-primary);
+  border-color: var(--dl-color-primary);
+}
+
+// Keyboard focus ring (Tab key)
+.dl-checkbox__native:focus-visible + .dl-checkbox__box {
+  outline: 2px solid var(--dl-color-focus-ring);
+  outline-offset: 2px;
+}
+
+// Disabled
+:host(.dl-checkbox--disabled) {
+  .dl-checkbox__wrapper {
+    cursor: not-allowed;
+  }
+
+  .dl-checkbox__box {
+    opacity: 0.5;
+  }
+
+  .dl-checkbox__label {
+    color: var(--dl-color-text-muted);
+  }
+}

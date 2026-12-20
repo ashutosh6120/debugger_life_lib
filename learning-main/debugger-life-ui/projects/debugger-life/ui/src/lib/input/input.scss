@@ -1,0 +1,71 @@
+// `:host` = the <dl-input> element. It stacks: label, input, message.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dl-space-1);
+  font-family: var(--dl-font-family);
+}
+
+.dl-input__label {
+  font-size: var(--dl-font-size-sm);
+  font-weight: var(--dl-font-weight-medium);
+  color: var(--dl-color-text);
+}
+
+.dl-input__field {
+  height: 2.5rem; // 40px - same height as the md button, so they line up in a row
+  padding: 0 var(--dl-space-3);
+  font: inherit;
+  font-size: var(--dl-font-size-sm);
+  color: var(--dl-color-text);
+  background: var(--dl-color-surface);
+  border: 1px solid var(--dl-color-border-strong);
+  border-radius: var(--dl-radius-md);
+  transition: border-color var(--dl-duration-fast) var(--dl-easing);
+
+  &::placeholder {
+    color: var(--dl-color-text-muted);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--dl-color-text-muted);
+  }
+
+  // Focus: blue border + soft ring (for mouse AND keyboard, since you type here)
+  &:focus {
+    outline: none;
+    border-color: var(--dl-color-primary);
+    box-shadow: 0 0 0 3px var(--dl-color-primary-subtle);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--dl-color-text-disabled);
+    background: var(--dl-color-surface-muted);
+  }
+}
+
+.dl-input__message {
+  margin: 0;
+  font-size: var(--dl-font-size-xs);
+  color: var(--dl-color-text-muted);
+}
+
+// ---------------------------------------------------------------------------
+// Invalid state (when `error` is set): red border + red message
+// ---------------------------------------------------------------------------
+
+:host(.dl-input--invalid) {
+  .dl-input__field {
+    border-color: var(--dl-color-danger);
+
+    &:focus {
+      box-shadow: 0 0 0 3px var(--dl-color-danger-subtle);
+    }
+  }
+
+  .dl-input__message--error {
+    color: var(--dl-color-danger);
+  }
+}

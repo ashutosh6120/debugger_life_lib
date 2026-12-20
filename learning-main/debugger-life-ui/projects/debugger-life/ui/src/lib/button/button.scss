@@ -1,0 +1,152 @@
+// =============================================================================
+// dl-button styles
+// -----------------------------------------------------------------------------
+// `:host` = the <button> element this component is attached to.
+// `:host(.something)` = the host when it ALSO has that class.
+//
+// Only SEMANTIC tokens are used here (var(--dl-color-...)), never raw colors.
+//
+// Pattern used for variants: each variant only sets a few LOCAL variables
+// (--_bg, --_fg...). The base style reads those variables. So adding a new
+// variant = setting 4 variables, no duplicated CSS.
+// (The `_` prefix is just a naming habit meaning "private, internal use".)
+// =============================================================================
+
+:host {
+  // Local variables (default = primary). Variants below override them.
+  --_bg: var(--dl-color-primary);
+  --_bg-hover: var(--dl-color-primary-hover);
+  --_fg: var(--dl-color-on-primary);
+  --_border: transparent;
+
+  // Layout
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dl-space-2);
+  position: relative;
+
+  // Size (md by default)
+  height: 2.5rem; // 40px
+  padding: 0 var(--dl-space-4);
+  font-size: var(--dl-font-size-sm);
+
+  // Look
+  font-family: var(--dl-font-family);
+  font-weight: var(--dl-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--_fg);
+  background: var(--_bg);
+  border: 1px solid var(--_border);
+  border-radius: var(--dl-radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dl-duration-fast) var(--dl-easing),
+    border-color var(--dl-duration-fast) var(--dl-easing);
+}
+
+// ---------------------------------------------------------------------------
+// States
+// ---------------------------------------------------------------------------
+
+// Hover (but not when disabled)
+:host(:hover:not(:disabled)) {
+  background: var(--_bg-hover);
+}
+
+// Keyboard focus ring. `:focus-visible` = only when focused with the keyboard
+// (Tab), not on mouse click. Important for accessibility.
+:host(:focus-visible) {
+  outline: 2px solid var(--dl-color-focus-ring);
+  outline-offset: 2px;
+}
+
+:host(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+// While loading: keep the full color (not faded) and show a "wait" cursor
+:host(.dl-button--loading) {
+  cursor: progress;
+  opacity: 1;
+}
+
+// ---------------------------------------------------------------------------
+// Variants (only change the local variables)
+// ---------------------------------------------------------------------------
+
+:host(.dl-button--secondary) {
+  --_bg: var(--dl-color-surface);
+  --_bg-hover: var(--dl-color-surface-muted);
+  --_fg: var(--dl-color-text);
+  --_border: var(--dl-color-border-strong);
+}
+
+:host(.dl-button--danger) {
+  --_bg: var(--dl-color-danger);
+  --_bg-hover: var(--dl-color-danger-hover);
+  --_fg: var(--dl-color-on-danger);
+}
+
+:host(.dl-button--ghost) {
+  --_bg: transparent;
+  --_bg-hover: var(--dl-color-primary-subtle);
+  --_fg: var(--dl-color-primary);
+}
+
+// ---------------------------------------------------------------------------
+// Sizes
+// ---------------------------------------------------------------------------
+
+:host(.dl-button--sm) {
+  height: 2rem; // 32px
+  padding: 0 var(--dl-space-3);
+  font-size: var(--dl-font-size-xs);
+}
+
+:host(.dl-button--lg) {
+  height: 3rem; // 48px
+  padding: 0 var(--dl-space-6);
+  font-size: var(--dl-font-size-md);
+}
+
+:host(.dl-button--full-width) {
+  display: flex;
+  width: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// Inner parts
+// ---------------------------------------------------------------------------
+
+.dl-button__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dl-space-2);
+}
+
+// Spinner = a circle with one transparent side, rotating
+.dl-button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor; // same color as the text
+  border-right-color: transparent;
+  border-radius: var(--dl-radius-full);
+  animation: dl-button-spin 0.7s linear infinite;
+}
+
+@keyframes dl-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Respect users who turned off animations in their OS settings
+@media (prefers-reduced-motion: reduce) {
+  .dl-button__spinner {
+    animation-duration: 1.5s;
+  }
+}

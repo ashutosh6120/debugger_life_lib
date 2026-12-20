@@ -1,0 +1,12 @@
+// =============================================================================
+// ENTRY STYLE FILE of @debugger-life/ui
+// -----------------------------------------------------------------------------
+// Apps that use this library add this ONE file to their global styles
+// (angular.json → "styles"), and get all the design tokens:
+//
+//   "styles": ["node_modules/@debugger-life/ui/styles/index.scss"]
+//
+// Storybook also loads this file (see .storybook/preview.ts).
+// =============================================================================
+
+@use 'tokens';

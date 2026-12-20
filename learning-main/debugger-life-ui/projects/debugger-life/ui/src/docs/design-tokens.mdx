@@ -1,0 +1,94 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+{/*
+  This is an MDX file = Markdown + components.
+  It creates a documentation page in Storybook (no component needed).
+  `title` decides where it shows in the sidebar: "Foundations" > "Design Tokens".
+*/}
+
+<Meta title="Foundations/Design Tokens" />
+
+# Design Tokens
+
+Design tokens are named design values (colors, spacing, radius, fonts).
+Components use them as CSS variables, e.g. `background: var(--dl-color-primary)`.
+
+Source file: `src/styles/_tokens.scss`
+
+## Semantic colors (use these in components)
+
+<ColorPalette>
+  <ColorItem
+    title="Primary"
+    subtitle="--dl-color-primary / -hover / -subtle"
+    colors={{ primary: 'var(--dl-color-primary)', hover: 'var(--dl-color-primary-hover)', subtle: 'var(--dl-color-primary-subtle)' }}
+  />
+  <ColorItem
+    title="Danger"
+    subtitle="--dl-color-danger / -hover / -subtle"
+    colors={{ danger: 'var(--dl-color-danger)', hover: 'var(--dl-color-danger-hover)', subtle: 'var(--dl-color-danger-subtle)' }}
+  />
+  <ColorItem
+    title="Success"
+    subtitle="--dl-color-success / -subtle"
+    colors={{ success: 'var(--dl-color-success)', subtle: 'var(--dl-color-success-subtle)' }}
+  />
+  <ColorItem
+    title="Warning"
+    subtitle="--dl-color-warning / -subtle"
+    colors={{ warning: 'var(--dl-color-warning)', subtle: 'var(--dl-color-warning-subtle)' }}
+  />
+  <ColorItem
+    title="Text"
+    subtitle="--dl-color-text / -muted / -disabled"
+    colors={{ text: 'var(--dl-color-text)', muted: 'var(--dl-color-text-muted)', disabled: 'var(--dl-color-text-disabled)' }}
+  />
+  <ColorItem
+    title="Surface & Border"
+    subtitle="--dl-color-surface / -surface-muted / -background / -border"
+    colors={{
+      surface: 'var(--dl-color-surface)',
+      'surface-muted': 'var(--dl-color-surface-muted)',
+      background: 'var(--dl-color-background)',
+      border: 'var(--dl-color-border)',
+    }}
+  />
+</ColorPalette>
+
+## Spacing (4px scale)
+
+| Token          | Value   | Preview |
+| -------------- | ------- | ------- |
+| `--dl-space-1` | 4px     | <div style={{ width: 'var(--dl-space-1)', height: '12px', background: 'var(--dl-color-primary)' }} /> |
+| `--dl-space-2` | 8px     | <div style={{ width: 'var(--dl-space-2)', height: '12px', background: 'var(--dl-color-primary)' }} /> |
+| `--dl-space-3` | 12px    | <div style={{ width: 'var(--dl-space-3)', height: '12px', background: 'var(--dl-color-primary)' }} /> |
+| `--dl-space-4` | 16px    | <div style={{ width: 'var(--dl-space-4)', height: '12px', background: 'var(--dl-color-primary)' }} /> |
+| `--dl-space-6` | 24px    | <div style={{ width: 'var(--dl-space-6)', height: '12px', background: 'var(--dl-color-primary)' }} /> |
+| `--dl-space-8` | 32px    | <div style={{ width: 'var(--dl-space-8)', height: '12px', background: 'var(--dl-color-primary)' }} /> |
+
+## Border radius
+
+| Token              | Value | Preview |
+| ------------------ | ----- | ------- |
+| `--dl-radius-sm`   | 4px   | <div style={{ width: '48px', height: '32px', borderRadius: 'var(--dl-radius-sm)', background: 'var(--dl-color-primary-subtle)', border: '1px solid var(--dl-color-primary)' }} /> |
+| `--dl-radius-md`   | 8px   | <div style={{ width: '48px', height: '32px', borderRadius: 'var(--dl-radius-md)', background: 'var(--dl-color-primary-subtle)', border: '1px solid var(--dl-color-primary)' }} /> |
+| `--dl-radius-lg`   | 12px  | <div style={{ width: '48px', height: '32px', borderRadius: 'var(--dl-radius-lg)', background: 'var(--dl-color-primary-subtle)', border: '1px solid var(--dl-color-primary)' }} /> |
+| `--dl-radius-full` | pill  | <div style={{ width: '48px', height: '32px', borderRadius: 'var(--dl-radius-full)', background: 'var(--dl-color-primary-subtle)', border: '1px solid var(--dl-color-primary)' }} /> |
+
+## Typography
+
+| Token                | Value | Preview |
+| -------------------- | ----- | ------- |
+| `--dl-font-size-xs`  | 12px  | <span style={{ fontSize: 'var(--dl-font-size-xs)' }}>Debugger Life UI</span> |
+| `--dl-font-size-sm`  | 14px  | <span style={{ fontSize: 'var(--dl-font-size-sm)' }}>Debugger Life UI</span> |
+| `--dl-font-size-md`  | 16px  | <span style={{ fontSize: 'var(--dl-font-size-md)' }}>Debugger Life UI</span> |
+| `--dl-font-size-lg`  | 18px  | <span style={{ fontSize: 'var(--dl-font-size-lg)' }}>Debugger Life UI</span> |
+| `--dl-font-size-xl`  | 20px  | <span style={{ fontSize: 'var(--dl-font-size-xl)' }}>Debugger Life UI</span> |
+
+## Shadows
+
+| Token            | Preview |
+| ---------------- | ------- |
+| `--dl-shadow-sm` | <div style={{ width: '80px', height: '40px', background: 'var(--dl-color-surface)', borderRadius: 'var(--dl-radius-md)', boxShadow: 'var(--dl-shadow-sm)' }} /> |
+| `--dl-shadow-md` | <div style={{ width: '80px', height: '40px', background: 'var(--dl-color-surface)', borderRadius: 'var(--dl-radius-md)', boxShadow: 'var(--dl-shadow-md)' }} /> |
+| `--dl-shadow-lg` | <div style={{ width: '80px', height: '40px', background: 'var(--dl-color-surface)', borderRadius: 'var(--dl-radius-md)', boxShadow: 'var(--dl-shadow-lg)' }} /> |

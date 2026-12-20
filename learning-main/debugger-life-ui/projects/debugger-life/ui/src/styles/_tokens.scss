@@ -1,0 +1,147 @@
+// =============================================================================
+// DESIGN TOKENS
+// -----------------------------------------------------------------------------
+// A "design token" is a named design value (a color, a spacing size, a radius...).
+// Instead of writing `#4f46e5` or `16px` inside components, every component uses
+// a token like `var(--dl-color-primary)`. Change the token here → every component
+// updates. This is how theming (brand colors, dark mode) works.
+//
+// We use plain CSS custom properties (CSS variables), so they also work at
+// runtime and in any app that uses this library, even without SCSS.
+//
+// Tokens are in TWO layers:
+//   1. PRIMITIVE tokens = the raw palette ("what colors exist").
+//      e.g. --dl-blue-600: #2563eb
+//   2. SEMANTIC tokens  = the meaning ("what the color is used for").
+//      e.g. --dl-color-primary: var(--dl-blue-600)
+//
+// Components should ONLY use SEMANTIC tokens. That way, to rebrand, we only
+// point --dl-color-primary to another primitive, and nothing else changes.
+//
+// All names start with `--dl-` (our prefix) so they never clash with app CSS.
+// =============================================================================
+
+:root {
+  // ---------------------------------------------------------------------------
+  // 1. PRIMITIVE TOKENS (raw palette - don't use these directly in components)
+  // ---------------------------------------------------------------------------
+
+  // Gray (used for text, borders, backgrounds)
+  --dl-gray-0: #ffffff;
+  --dl-gray-50: #f8fafc;
+  --dl-gray-100: #f1f5f9;
+  --dl-gray-200: #e2e8f0;
+  --dl-gray-300: #cbd5e1;
+  --dl-gray-500: #64748b;
+  --dl-gray-700: #334155;
+  --dl-gray-900: #0f172a;
+
+  // Blue (brand)
+  --dl-blue-50: #eff6ff;
+  --dl-blue-500: #3b82f6;
+  --dl-blue-600: #2563eb;
+  --dl-blue-700: #1d4ed8;
+
+  // Red (danger / error)
+  --dl-red-50: #fef2f2;
+  --dl-red-600: #dc2626;
+  --dl-red-700: #b91c1c;
+
+  // Green (success)
+  --dl-green-50: #f0fdf4;
+  --dl-green-600: #16a34a;
+
+  // Amber (warning)
+  --dl-amber-50: #fffbeb;
+  --dl-amber-600: #d97706;
+
+  // ---------------------------------------------------------------------------
+  // 2. SEMANTIC TOKENS (use THESE in components)
+  // ---------------------------------------------------------------------------
+
+  // Brand / actions
+  --dl-color-primary: var(--dl-blue-600);
+  --dl-color-primary-hover: var(--dl-blue-700);
+  --dl-color-primary-subtle: var(--dl-blue-50); // light background version
+  --dl-color-on-primary: var(--dl-gray-0); // text color placed ON primary
+
+  // Status colors
+  --dl-color-danger: var(--dl-red-600);
+  --dl-color-danger-hover: var(--dl-red-700);
+  --dl-color-danger-subtle: var(--dl-red-50);
+  --dl-color-on-danger: var(--dl-gray-0);
+
+  --dl-color-success: var(--dl-green-600);
+  --dl-color-success-subtle: var(--dl-green-50);
+
+  --dl-color-warning: var(--dl-amber-600);
+  --dl-color-warning-subtle: var(--dl-amber-50);
+
+  // Text
+  --dl-color-text: var(--dl-gray-900); // main text
+  --dl-color-text-muted: var(--dl-gray-500); // secondary / helper text
+  --dl-color-text-disabled: var(--dl-gray-300);
+
+  // Surfaces (backgrounds)
+  --dl-color-surface: var(--dl-gray-0); // cards, dialogs, inputs
+  --dl-color-surface-muted: var(--dl-gray-100); // hover backgrounds, subtle areas
+  --dl-color-background: var(--dl-gray-50); // page background
+
+  // Borders
+  --dl-color-border: var(--dl-gray-200);
+  --dl-color-border-strong: var(--dl-gray-300);
+
+  // Focus ring (keyboard focus outline - important for accessibility)
+  --dl-color-focus-ring: var(--dl-blue-500);
+
+  // ---------------------------------------------------------------------------
+  // SPACING (based on a 4px scale: 1 = 4px, 2 = 8px, 4 = 16px ...)
+  // Using a fixed scale keeps every gap/padding consistent across components.
+  // ---------------------------------------------------------------------------
+  --dl-space-1: 0.25rem; // 4px
+  --dl-space-2: 0.5rem; // 8px
+  --dl-space-3: 0.75rem; // 12px
+  --dl-space-4: 1rem; // 16px
+  --dl-space-5: 1.25rem; // 20px
+  --dl-space-6: 1.5rem; // 24px
+  --dl-space-8: 2rem; // 32px
+
+  // ---------------------------------------------------------------------------
+  // BORDER RADIUS (how rounded the corners are)
+  // ---------------------------------------------------------------------------
+  --dl-radius-sm: 0.25rem; // 4px  - small elements (checkbox, badge)
+  --dl-radius-md: 0.5rem; // 8px  - buttons, inputs
+  --dl-radius-lg: 0.75rem; // 12px - cards, dialogs
+  --dl-radius-full: 9999px; // pill / circle
+
+  // ---------------------------------------------------------------------------
+  // TYPOGRAPHY
+  // ---------------------------------------------------------------------------
+  --dl-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --dl-font-size-xs: 0.75rem; // 12px
+  --dl-font-size-sm: 0.875rem; // 14px
+  --dl-font-size-md: 1rem; // 16px
+  --dl-font-size-lg: 1.125rem; // 18px
+  --dl-font-size-xl: 1.25rem; // 20px
+
+  --dl-font-weight-regular: 400;
+  --dl-font-weight-medium: 500;
+  --dl-font-weight-semibold: 600;
+
+  --dl-line-height: 1.5;
+
+  // ---------------------------------------------------------------------------
+  // SHADOWS (depth / elevation)
+  // ---------------------------------------------------------------------------
+  --dl-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --dl-shadow-md: 0 4px 12px rgb(15 23 42 / 0.1);
+  --dl-shadow-lg: 0 12px 32px rgb(15 23 42 / 0.16); // dialogs, toasts
+
+  // ---------------------------------------------------------------------------
+  // MOTION (animation speed)
+  // ---------------------------------------------------------------------------
+  --dl-duration-fast: 120ms;
+  --dl-duration-normal: 200ms;
+  --dl-easing: cubic-bezier(0.2, 0, 0, 1);
+}
